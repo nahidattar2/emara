@@ -236,7 +236,7 @@ nav a[aria-current=page]{background:#fff;color:#0f4c5c}
 
 <section class="view band" id="v-account"><h2 id="acTitle"></h2><p class="note">من كشف حساب العمارة في مصرف الراجحي. الحركات المؤشّرة «بانتظار التحديد» تحتاج معرفة صاحبها أو غرضها لتُحسب في الإيجارات أو الأنصبة.</p><div class="kpis" id="acK" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div><div style="margin-top:12px"><span class="fb" id="acImg"></span></div><div class="scroll" style="margin-top:14px"><table class="stack" id="acT"></table></div></section>
 <section class="view band" id="v-meters"><h2>عدادات الكهرباء وأرقام الحسابات</h2><p class="note" id="mtNote"></p><div style="margin:10px 0"><span class="fb" id="mtImg"></span></div><div class="cards" id="mtCards"></div></section>
-<section class="view band" id="v-tenants"><h2>المستأجرون وأرقام التواصل</h2><p class="note">الأرقام الكاملة في ملف «أرقام التواصل» على Drive، ويفتح لمن شاركت معه ناهد المجلد. الإيصالات كذلك تُفتح من Drive.</p><div class="cards" id="tenCards"></div></section>
+<section class="view band" id="v-tenants"><h2>المستأجرون</h2><div class="cards" id="tenCards"></div></section>
 </main>
 
 <style>
@@ -303,7 +303,7 @@ function aptSheet(n,y){const a=APT.find(x=>x.n===n),r=D.years[y].rents.find(x=>x
   try{$('#aptDlg').showModal()}catch(e){$('#aptDlg').setAttribute('open','')}}
 document.addEventListener('click',e=>{const u=e.target.closest('.unit');if(u)aptSheet(+u.dataset.apt,+u.dataset.y)});
 
-function telBtn(a,cls=''){return`<span class="phw"><span class="phb">الرقم ينتهي بـ <span class="num">${esc(a.ph4||'—')}</span></span><a class="call ${cls}" href="${esc(D.contacts)}" target="_blank" rel="noopener">📞 أرقام التواصل</a></span>`}
+function telBtn(){return''}
 document.addEventListener('click',e=>{const b=e.target.closest('.phb');if(!b)return;const p=b.dataset.p;
   if(b.classList.contains('show')){const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.querySelector('.pn').textContent=open?p.slice(0,3)+'•••'+p.slice(-4):p;return}
   const done=()=>{const t=b.textContent;b.textContent='✓ تم النسخ';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1800)};
@@ -368,7 +368,7 @@ function shares(){const c=calcSel();$('#shTitle').textContent=`نصيب الور
   $('#calc').innerHTML=`<p>الإيجارات المحصّلة: <b>${R(c.rent)}</b>${c.carry?` + احتياط مرحّل ${R(c.carry)}`:''}</p><p>− منصرفات تدخل فيها نهى: <b class="gA">${R(c.A)}</b></p><p>= الصافي المشترك: <b>${R(c.income-c.A)}</b> ÷ ٥ = <b>${R(c.five)}</b> لكل أخت</p><p>منصرفات لا تدخل فيها نهى: <b class="gB">${R(c.B)}</b> ÷ ٤ = <b>${R(c.four)}</b> تُخصم من نسرين وناهد وهبة وهنوف</p>`;
   $('#shTable').innerHTML=`<thead><tr><th>السنة</th>${SIS.map(s=>`<th class="r">${esc(s.name.split(' ')[0])}</th>`).join('')}</tr></thead><tbody>${YEARS.map(y=>{const k=yearCalc(y);return`<tr><td>${N(y).replace(/٬/g,'')}هـ</td>${SIS.map(s=>`<td class="r num">${N(k.share[s.id])}</td>`).join('')}</tr>`}).join('')}</tbody>`}
 
-function tenants(){$('#tenCards').innerHTML=APT.map(a=>{const r=D.years[CUR].rents.find(x=>x.apt===a.n);return`<div class="card"><h3><span>شقة ${N(a.n)} · ${esc(a.tenant)}</span><span class="tag t-mut">الدور ${N(a.floor)}</span></h3><p class="note">${esc(a.contract)} · إيجار ${N(CUR).replace(/٬/g,'')}: ${R(r?r.annual:0)}</p><p>جهة الاتصال: <b>${esc(a.contact||a.tenant)}</b><br>الجوال: <b class="num">${a.phone?esc(a.phone):'—'}</b></p>${telBtn(a)}</div>`}).join('')}
+function tenants(){$('#tenCards').innerHTML=APT.map(a=>{const r=D.years[CUR].rents.find(x=>x.apt===a.n);return`<div class="card"><h3><span>شقة ${N(a.n)} · ${esc(a.tenant)}</span><span class="tag t-mut">الدور ${N(a.floor)}</span></h3><p class="note">${esc(a.contract)} · إيجار ${N(CUR).replace(/٬/g,'')}: ${R(r?r.annual:0)}</p><p>جهة الاتصال: <b>${esc(a.contact||a.tenant)}</b></p>${telBtn(a)}</div>`}).join('')}
 
 function account(){const S=D.statement;if(!S)return;let bal=S.opening;const rows=S.rows.map(r=>({...r,bal:(bal+=r.amt)}));
   const inn=sum(S.rows.filter(r=>r.amt>0),r=>r.amt),out=-sum(S.rows.filter(r=>r.amt<0),r=>r.amt),q=S.rows.filter(r=>r.q).length;
