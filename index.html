@@ -388,6 +388,15 @@ function renderAll(){$('#yrs').querySelectorAll('button').forEach(b=>b.setAttrib
 $('#upd').textContent=`آخر تحديث: ${hfmt(D.updated)} · اليوم ${hfmt(today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0'))}`;
 $('#drv').innerHTML=`مجلد الشواهد على Google Drive: <a href="${esc(D.drive.root)}">شواهد منصة إيجارات الرصيفة</a> · <a href="${esc(D.drive[1447])}">١٤٤٧</a> · <a href="${esc(D.drive[1448])}">١٤٤٨</a>`;
 window.addEventListener('hashchange',route);renderAll();route();
+/* رقم على أيقونة التطبيق = عدد الشقق المتأخرة */
+function lateApts(){return D.years[CUR].rents.filter(r=>aptState(CUR,r)==='bad').length}
+function setBadge(){try{const n=lateApts();if(!('setAppBadge' in navigator))return;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
+setBadge();
+try{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone&&'setAppBadge' in navigator&&'Notification' in window&&Notification.permission==='default'){
+    const b=document.createElement('button');b.className='phb';b.style.margin='12px 0';b.textContent='🔴 تفعيل رقم المتأخرين على أيقونة المنصة';
+    b.onclick=()=>{try{Notification.requestPermission().then(()=>{setBadge();b.remove()})}catch(e){b.remove()}};
+    $('#alerts').before(b)}}catch(e){}
 }
 </script>
 </body>
