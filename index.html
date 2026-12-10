@@ -143,7 +143,7 @@ button{-webkit-tap-highlight-color:transparent}
 .tbl tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 60%,transparent)}
 .tbl tr.grp td{border-top:2px solid #0f4c5c33}
 .tbl tr.row-bad td:first-child{box-shadow:inset -4px 0 0 var(--bad)}.tbl tr.row-soon td:first-child{box-shadow:inset -4px 0 0 var(--warn)}.tbl tr.row-ok td:first-child{box-shadow:inset -4px 0 0 var(--ok)}
-.tbl .tag{white-space:nowrap;font-size:13px!important}
+.tbl .tag{white-space:normal;display:inline-block;line-height:1.3;padding:3px 9px;font-size:13px!important}
 .an{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0f4c5c;color:#fff;font-weight:800}
 .an:focus-visible{outline:3px solid var(--s2)}
 .scroll{-webkit-overflow-scrolling:touch}
@@ -335,7 +335,7 @@ function home(){const c=calcSel(),pct=c.due?c.rent/c.due*100:0;
   D.years[y].rents.forEach(r=>{const a=APT.find(x=>x.n===r.apt);r.inst.forEach((i,k)=>{const st=instState(y,i);if(st==='bad'||st==='soon')al.push({a,i,k,st})})});
   al.sort((p,q)=>(p.st==='bad'?0:1)-(q.st==='bad'?0:1));
   const nb=al.filter(x=>x.st==='bad').length;
-  $('#alerts').innerHTML=(al.length?`<h3>${nb?N(nb)+' دفعة متأخرة':'دفعات قريبة'}</h3>`+tbl([['الشقة'],['المستأجر'],['الاستحقاق'],['المبلغ',1],['الحالة']],al.map(x=>`<tr class="row-${x.st}"><td><button class="an" data-apt="${x.a.n}" data-y="${y}">${N(x.a.n)}</button></td><td><b>${esc(x.a.tenant)}</b>${x.a.contact&&x.a.contact!==x.a.tenant?`<br><small class="note">التواصل: ${esc(x.a.contact)}</small>`:''}</td><td>${dueTxt(x.i)}</td><td class="r num">${N(x.i.amount-x.i.paid)}</td><td>${stTag(y,x.i)}</td></tr>`).join('')):'<h3 style="color:var(--ok)">لا توجد دفعات متأخرة ✓</h3>')}
+  $('#alerts').innerHTML=(al.length?`<h3>${nb?N(nb)+' دفعة متأخرة':'دفعات قريبة'}</h3>`+tbl([['الشقة'],['المستأجر'],['الاستحقاق'],['المبلغ',1],['الحالة']],al.map(x=>`<tr class="row-${x.st}"><td><button class="an" data-apt="${x.a.n}" data-y="${y}">${N(x.a.n)}</button></td><td><b>${esc(x.a.tenant)}</b></td><td>${dueTxt(x.i)}</td><td class="r num">${N(x.i.amount-x.i.paid)}</td><td>${stTag(y,x.i)}</td></tr>`).join('')):'<h3 style="color:var(--ok)">لا توجد دفعات متأخرة ✓</h3>')}
 
 const yr=y=>String(y).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
 const dueTxt=i=>`${N(i.due[1])} ${MON[i.due[0]-1]}`;
@@ -346,10 +346,10 @@ function rent(){$('#rentTitle').textContent=`الإيجارات — ${yLabel()}`
   let sumRows='',instRows='';
   yList().forEach(y=>D.years[y].rents.forEach(r=>{const a=APT.find(x=>x.n===r.apt),paid=sum(r.inst,i=>i.paid),st=aptState(y,r),late=sum(r.inst,i=>instState(y,i)==='bad'?i.amount-i.paid:0);
     const tg=st==='bad'?`<span class="tag t-bad">متأخر ${dTxt(aptLateDays(y,r))}</span>`:st==='soon'?'<span class="tag t-warn">دفعة قريبة</span>':paid>=r.annual?'<span class="tag t-ok">مسدَّد كاملاً</span>':'<span class="tag t-ok">منتظم</span>';
-    sumRows+=`<tr class="row-${st}" id="apt-${a.n}${Y==='all'?'-'+y:''}"><td><button class="an" data-apt="${a.n}" data-y="${y}">${N(a.n)}</button></td><td><b>${esc(a.tenant)}</b>${Y==='all'?`<br><small class="note">${yr(y)}هـ</small>`:''}</td><td class="r num">${N(r.annual)}</td><td class="r num">${N(paid)}</td><td class="r num">${N(r.annual-paid)}</td><td class="r num" style="color:${late?'var(--bad)':'inherit'}">${late?N(late):'—'}</td><td>${tg}</td></tr>`;
-    r.inst.forEach((i,k)=>{instRows+=`<tr${k===0?' class="grp"':''}>${k===0?`<td rowspan="${r.inst.length}"><button class="an" data-apt="${a.n}" data-y="${y}">${N(a.n)}</button></td>`:''}<td>${N(k+1)}</td><td>${dueTxt(i)}${Y==='all'?' '+yr(y):''}</td><td class="r num">${N(i.amount)}</td><td class="r num">${i.paid?N(i.paid):'—'}</td><td>${stTag(y,i)}${i.note?`<br><small class="note">${esc(i.note)}</small>`:''}</td><td><span class="fb">${i.inv?fbtn(i.inv,'الإيصال','شقة '+a.n+' — الدفعة '+(k+1)):'—'}</span></td></tr>`})}));
-  $('#rentCards').innerHTML=`<h3 style="margin:6px 0 8px">ملخص الشقق</h3>`+tbl([['الشقة'],['المستأجر'],['الإيجار',1],['المدفوع',1],['المتبقي',1],['المتأخر',1],['الحالة']],sumRows)
-   +`<h3 style="margin:22px 0 8px">الدفعات وتواريخها</h3>`+tbl([['الشقة'],['الدفعة'],['الاستحقاق'],['المبلغ',1],['المدفوع',1],['الحالة'],['الإيصال']],instRows)}
+    sumRows+=`<tr class="row-${st}" id="apt-${a.n}${Y==='all'?'-'+y:''}"><td><button class="an" data-apt="${a.n}" data-y="${y}">${N(a.n)}</button></td><td><b>${esc(a.tenant)}</b>${Y==='all'?`<br><small class="note">${yr(y)}هـ</small>`:''}</td><td class="r num">${paid?N(paid):'—'}<br><small class="note">من ${N(r.annual)}</small></td><td class="r num" style="color:${late?'var(--bad)':'inherit'};font-weight:700">${late?N(late):'—'}</td><td>${tg}</td></tr>`;
+    r.inst.forEach((i,k)=>{instRows+=`<tr${k===0?' class="grp"':''}>${k===0?`<td rowspan="${r.inst.length}"><button class="an" data-apt="${a.n}" data-y="${y}">${N(a.n)}</button></td>`:''}<td><b>الدفعة ${N(k+1)}</b><br>${dueTxt(i)}${Y==='all'?' '+yr(y):''}</td><td class="r num">${N(i.amount)}</td><td>${stTag(y,i)}${i.note?`<br><small class="note">${esc(i.note)}</small>`:''}</td><td><span class="fb">${i.inv?fbtn(i.inv,'الإيصال','شقة '+a.n+' — الدفعة '+(k+1)):'—'}</span></td></tr>`})}));
+  $('#rentCards').innerHTML=`<h3 style="margin:6px 0 8px">ملخص الشقق</h3>`+tbl([['الشقة'],['المستأجر'],['المدفوع',1],['المتأخر',1],['الحالة']],sumRows)
+   +`<h3 style="margin:22px 0 8px">الدفعات وتواريخها</h3>`+tbl([['الشقة'],['الدفعة والاستحقاق'],['المبلغ',1],['الحالة'],['الإيصال']],instRows)}
 document.addEventListener('click',e=>{const b=e.target.closest('.an');if(b)aptSheet(+b.dataset.apt,+b.dataset.y)});
 
 const fbtn=(arr,lab,t)=>{if(!arr||!arr.length)return`<button disabled>${lab}</button>`;const u=[...new Set(arr.map(f=>D.files[f]).filter(Boolean))];
@@ -403,8 +403,8 @@ function meters(){const M=D.meters;if(!M)return;$('#mtNote').textContent=`«ال
 
 function receipts(){let total=0,have=0,rows='';
   yList().forEach(y=>D.years[y].rents.forEach(r=>{const a=APT.find(x=>x.n===r.apt);r.inst.forEach((i,k)=>{const due=instState(y,i)!=='fut';if(due){total++;if(i.inv&&i.inv.length)have++}
-    rows+=`<tr${k===0?' class="grp"':''}>${k===0?`<td rowspan="${r.inst.length}"><button class="an" data-apt="${a.n}" data-y="${y}">${N(a.n)}</button><br><small>${esc(a.tenant)}</small></td>`:''}<td>${N(k+1)}</td><td>${dueTxt(i)}</td><td>${stTag(y,i)}</td><td><span class="fb">${i.inv&&i.inv.length?fbtn(i.inv,'عرض','شقة '+a.n+' — الدفعة '+(k+1)):`<span class="tag ${due&&i.paid>=i.amount?'t-warn':'t-mut'}">${due&&i.paid>=i.amount?'لم يصل':'—'}</span>`}</span></td></tr>`})}));
-  $('#rcTitle').textContent=`إيصالات المستأجرين — ${yLabel()}: وصل ${N(have)} من ${N(total)}`;$('#rcCards').innerHTML=tbl([['الشقة'],['الدفعة'],['الاستحقاق'],['الحالة'],['الإيصال']],rows)}
+    rows+=`<tr${k===0?' class="grp"':''}>${k===0?`<td rowspan="${r.inst.length}"><button class="an" data-apt="${a.n}" data-y="${y}">${N(a.n)}</button><br><small>${esc(a.tenant)}</small></td>`:''}<td><b>الدفعة ${N(k+1)}</b><br>${dueTxt(i)}</td><td>${stTag(y,i)}</td><td><span class="fb">${i.inv&&i.inv.length?fbtn(i.inv,'عرض','شقة '+a.n+' — الدفعة '+(k+1)):`<span class="tag ${due&&i.paid>=i.amount?'t-warn':'t-mut'}">${due&&i.paid>=i.amount?'لم يصل':'—'}</span>`}</span></td></tr>`})}));
+  $('#rcTitle').textContent=`إيصالات المستأجرين — ${yLabel()}: وصل ${N(have)} من ${N(total)}`;$('#rcCards').innerHTML=tbl([['الشقة'],['الدفعة والاستحقاق'],['الحالة'],['الإيصال']],rows)}
 
 /* ---------- lightbox ---------- */
 let LB=[],LI=0;const lb=$('#lb');
