@@ -121,6 +121,19 @@ dialog{margin:auto auto 0;max-width:min(100vw,760px);width:100%;max-height:92vh;
 .phb .num{font-size:16px;margin-inline-start:4px;direction:ltr;unicode-bidi:isolate}
 @media(max-width:600px){.phw{width:100%}.phw>*{flex:1 1 auto;justify-content:center}}
 </style>
+<style>
+/* إصلاح ألوان الأزرار النشطة: نص داكن على خلفية بيضاء */
+nav#nav a[aria-current=page]{background:#fff!important;color:#0f4c5c!important;box-shadow:0 2px 8px #0003}
+nav#nav a:not([aria-current]){color:#e3f2f5}
+.yrs button{color:#fff;background:transparent;-webkit-appearance:none;appearance:none}
+.yrs button[aria-pressed=true]{background:#fff!important;color:#0f4c5c!important;border-color:#fff}
+.tabs button{-webkit-appearance:none;appearance:none;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:#0f4c5c!important;color:#fff!important;border-color:#0f4c5c}
+button{-webkit-tap-highlight-color:transparent}
+.lb-h button,.lb-n button{color:var(--ink);background:var(--card);-webkit-appearance:none;appearance:none}
+.fb button{-webkit-appearance:none;appearance:none}
+.phb{-webkit-appearance:none;appearance:none}
+</style>
 <style>.fb a.dl{display:inline-flex;align-items:center;min-height:36px;border-radius:999px;background:var(--panel);color:var(--teal);padding:0 12px;font-size:13px;font-weight:700;text-decoration:none}
 .phb{display:inline-flex;align-items:center}</style>
 </head>
