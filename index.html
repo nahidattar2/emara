@@ -279,7 +279,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(94vw,760px);width:100
 <dialog id="aptDlg"><div class="lb-h"><b id="adT"></b><button id="adX">إغلاق ✕</button></div><div class="lb-b" id="adB" style="text-align:start"></div></dialog>
 <dialog id="lb"><div class="lb-h"><b id="lbT"></b><button id="lbX">إغلاق ✕</button></div><div class="lb-b"><img id="lbI" alt=""></div><div class="lb-n"><button id="lbP">السابق</button><span id="lbC" class="note"></span><button id="lbN">التالي</button></div></dialog>
 
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const D=window.DATA,$=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
