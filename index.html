@@ -169,6 +169,14 @@ button{-webkit-tap-highlight-color:transparent}
 .hd>div:first-child{padding-left:40px}
 @media(max-width:600px){.hd>div:last-child{width:100%}.hd>div:last-child>.yrs{flex:1}}
 </style>
+<style>
+.msg{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;margin-top:12px;border-inline-start:6px solid var(--bad)}
+.msg.m-soon{border-inline-start-color:var(--warn)}
+.mh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.mh .tag{margin-inline-start:auto}
+.mt{white-space:pre-line;margin:10px 0;padding:12px;background:var(--panel);border-radius:12px;font-size:15px;line-height:1.8;user-select:text;-webkit-user-select:text}
+.cpm{-webkit-appearance:none;appearance:none;border:0;border-radius:999px;min-height:44px;width:100%;background:#0f4c5c;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.cpm.ok{background:var(--ok)}
+</style>
 </head>
 <body>
 
@@ -186,7 +194,7 @@ nav a[aria-current=page]{background:#fff;color:#0f4c5c}
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="yrs" id="yrs" role="group" aria-label="السنة"></div></div></div>
 
 </header>
-<nav id="nav"><a href="#home">الرئيسية</a><a href="#rent">الإيجارات</a><a href="#receipts">إيصالات المستأجرين</a><a href="#expenses">المنصرفات</a><a href="#bills">الكهرباء والمياه</a><a href="#account">كشف الحساب</a><a href="#meters">العدادات</a><a href="#shares">نصيب الورثة</a><a href="#tenants">المستأجرون</a></nav>
+<nav id="nav"><a href="#home">الرئيسية</a><a href="#rent">الإيجارات</a><a href="#msgs">رسائل التذكير</a><a href="#receipts">إيصالات المستأجرين</a><a href="#expenses">المنصرفات</a><a href="#bills">الكهرباء والمياه</a><a href="#account">كشف الحساب</a><a href="#meters">العدادات</a><a href="#shares">نصيب الورثة</a><a href="#tenants">المستأجرون</a></nav>
 
 <style>
 .view{display:none}.view.on{display:block}
@@ -238,6 +246,7 @@ nav a[aria-current=page]{background:#fff;color:#0f4c5c}
 .gA{color:var(--teal);font-weight:700}.gB{color:var(--sandink);font-weight:700}
 .pend{border:1px dashed var(--warn);border-radius:14px;padding:12px;margin-top:20px}
 </style>
+<section class="view band" id="v-msgs"><h2 id="msTitle">رسائل التذكير</h2><p class="note">رسالة جاهزة لكل دفعة متأخرة أو قريبة. اضغطي «نسخ الرسالة» ثم الصقيها في واتساب المستأجر.</p><div id="msList"></div></section>
 <section class="view band" id="v-receipts"><h2 id="rcTitle"></h2><p class="note">كل إيصال يرسله المستأجر (سند منصة إيجار أو تحويل بنكي) يُحفظ هنا تحت دفعته. اضغطي «عرض الإيصالات» لفتحه.</p><div class="cards" id="rcCards"></div></section>
 <section class="view band" id="v-expenses">
   <h2 id="expTitle"></h2>
@@ -425,6 +434,18 @@ function receipts(){let total=0,have=0,rows='';
     rows+=`<tr${k===0?' class="grp"':''}>${k===0?`<td rowspan="${r.inst.length}"><button class="an" data-apt="${a.n}" data-y="${y}">${N(a.n)}</button><br><small>${esc(a.tenant)}</small></td>`:''}<td><b>الدفعة ${N(k+1)}</b><br>${dueTxt(i)}</td><td>${stTag(y,i)}</td><td><span class="fb">${i.inv&&i.inv.length?fbtn(i.inv,'عرض','شقة '+a.n+' — الدفعة '+(k+1)):`<span class="tag ${due&&i.paid>=i.amount?'t-warn':'t-mut'}">${due&&i.paid>=i.amount?'لم يصل':'—'}</span>`}</span></td></tr>`})}));
   $('#rcTitle').textContent=`إيصالات المستأجرين — ${yLabel()}: وصل ${N(have)} من ${N(total)}`;$('#rcCards').innerHTML=tbl([['الشقة'],['الدفعة والاستحقاق'],['الحالة'],['الإيصال']],rows)}
 
+function msgText(a,i,k,y,st){const amt=N(i.amount-i.paid)+' ريال',due=dueTxt(i)+' '+yr(y)+'هـ';
+  if(st==='bad')return`السلام عليكم ورحمة الله وبركاته\nنذكّركم بأن الدفعة رقم ${N(k+1)} من إيجار الشقة رقم ${N(a.n)} في عمارة علي عطار، بمبلغ ${amt}، كانت مستحقة بتاريخ ${due}، ومضى عليها ${N(lateDays(y,i))} يوماً.\nنأمل التكرم بالسداد في أقرب وقت، وإرسال صورة الإيصال بعد التحويل.\nشاكرين لكم تعاونكم.\nناهد عطار — عن ورثة علي عطار`;
+  return`السلام عليكم ورحمة الله وبركاته\nنذكّركم بموعد الدفعة رقم ${N(k+1)} من إيجار الشقة رقم ${N(a.n)} في عمارة علي عطار، بمبلغ ${amt}، المستحقة بتاريخ ${due}.\nنأمل السداد في موعدها، وإرسال صورة الإيصال بعد التحويل.\nشاكرين لكم تعاونكم.\nناهد عطار — عن ورثة علي عطار`}
+let MSGS=[];
+function msgs(){const y=CUR;MSGS=[];D.years[y].rents.forEach(r=>{const a=APT.find(x=>x.n===r.apt);r.inst.forEach((i,k)=>{const st=instState(y,i);if(st==='bad'||st==='soon')MSGS.push({a,i,k,st,t:msgText(a,i,k,y,st)})})});
+  MSGS.sort((p,q)=>(p.st==='bad'?0:1)-(q.st==='bad'?0:1)||p.a.n-q.a.n);
+  $('#msTitle').textContent=`رسائل التذكير — ${N(MSGS.length)} رسالة`;
+  $('#msList').innerHTML=MSGS.length?MSGS.map((m,j)=>`<div class="msg ${m.st==='bad'?'m-bad':'m-soon'}"><div class="mh"><span class="an" style="cursor:default">${N(m.a.n)}</span><b>${esc(m.a.tenant)}</b>${m.a.contact&&m.a.contact!==m.a.tenant?`<small class="note">(${esc(m.a.contact)})</small>`:''}<span class="tag ${m.st==='bad'?'t-bad':'t-warn'}">${m.st==='bad'?'متأخرة '+dTxt(lateDays(y,m.i)):'قريبة'}</span></div><p class="mt">${esc(m.t)}</p><button class="cpm" data-j="${j}">📋 نسخ الرسالة</button></div>`).join(''):'<p class="note">لا توجد دفعات متأخرة أو قريبة ✓</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('.cpm');if(!b)return;const t=MSGS[+b.dataset.j].t;
+  const done=()=>{b.textContent='✓ تم النسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ الرسالة';b.classList.remove('ok')},1800)};
+  const fb=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();ok?done():b.textContent='حددي النص وانسخيه يدوياً'}catch(err){b.textContent='حددي النص وانسخيه يدوياً'}};
+  try{navigator.clipboard.writeText(t).then(done,fb)}catch(err){fb()}});
 /* ---------- lightbox ---------- */
 let LB=[],LI=0;const lb=$('#lb');
 function lbShow(){$('#lbI').src='r/'+LB[LI];$('#lbC').textContent=`${N(LI+1)} من ${N(LB.length)}`;$('#lbP').disabled=LI===0;$('#lbN').disabled=LI===LB.length-1}
@@ -434,11 +455,11 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#lbN').click();if(e.
 $('#expTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;$('#expTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));expenses()});
 
 /* ---------- routing & years ---------- */
-const VIEWS=['home','rent','receipts','expenses','bills','account','meters','shares','tenants'];
+const VIEWS=['home','rent','msgs','receipts','expenses','bills','account','meters','shares','tenants'];
 $('#yrs').innerHTML=YEARS.map(y=>`<button data-y="${y}">${N(y).replace(/٬/g,'')}</button>`).join('');
 $('#yrs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Y=b.dataset.y==='all'?'all':+b.dataset.y;renderAll()});
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';VIEWS.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));if(v==='bills')drawBills();window.scrollTo(0,0)}
-function renderAll(){$('#yrs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y)===String(Y)));building();home();rent();receipts();expenses();bills();account();meters();shares();tenants()}
+function renderAll(){$('#yrs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y)===String(Y)));building();home();rent();msgs();receipts();expenses();bills();account();meters();shares();tenants()}
 $('#upd').textContent=`آخر تحديث: ${hfmt(D.updated)} · اليوم ${hfmt(today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0'))}`;
 $('#drv').innerHTML=`مجلد الشواهد على Google Drive: <a href="${esc(D.drive.root)}">شواهد منصة إيجارات الرصيفة</a> · <a href="${esc(D.drive[1447])}">١٤٤٧</a> · <a href="${esc(D.drive[1448])}">١٤٤٨</a>`;
 window.addEventListener('hashchange',route);renderAll();route();
