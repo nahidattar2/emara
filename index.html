@@ -158,7 +158,7 @@ button{-webkit-tap-highlight-color:transparent}
 .ib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:12px;padding:7px 2px;min-height:52px;text-align:center;color:#fff}
 .ib b{font-size:15px;font-weight:800;line-height:1.1}
 .ib i{font-style:normal;font-size:10px;opacity:.85;font-weight:700}.ib small{font-size:11px;font-weight:700;line-height:1.2;opacity:.95;white-space:nowrap}
-.ib-ok{background:var(--ok)}.ib-bad{background:var(--bad)}
+.ib-ok{background:var(--ok)}.ib-bad{background:var(--bad)}.ib-fut{background:light-dark(#9aa5ab,#4a575d)}
 @media(max-width:380px){.ib b{font-size:13px}.ib small{font-size:10px}}
 </style>
 <style>.fb a.dl{display:inline-flex;align-items:center;min-height:36px;border-radius:999px;background:var(--panel);color:var(--teal);padding:0 12px;font-size:13px;font-weight:700;text-decoration:none}
@@ -204,7 +204,7 @@ nav a[aria-current=page]{background:#fff;color:#0f4c5c}
 <section class="view band" id="v-home">
   <div class="hero">
     <div class="bld"><div id="bgrid" class="bgrid"></div>
-      <div class="legend" style="justify-content:center"><span><i style="background:var(--ok)"></i>دفعة مدفوعة أو لم يحن موعدها</span><span><i style="background:var(--bad)"></i>دفعة متأخرة</span><span>· اضغطي على الشقة للتفاصيل</span></div></div>
+      <div class="legend" style="justify-content:center"><span><i style="background:var(--ok)"></i>دفعة مدفوعة</span><span><i style="background:light-dark(#9aa5ab,#4a575d)"></i>لم يحن موعدها</span><span><i style="background:var(--bad)"></i>دفعة متأخرة</span><span>· اضغطي على الشقة للتفاصيل</span></div></div>
     <div>
       <h2 id="homeTitle"></h2>
       <div class="kpis" id="kpis"></div>
@@ -319,7 +319,7 @@ function building(){const y=Y==='all'?CUR:Y,rs=D.years[y].rents,lab={ok:'مسد�
   const fl=[[1,'الدور الأول — شقتا ١ و٢'],[2,'الدور الثاني — شقتا ٣ و٤'],[3,'الدور الثالث — شقتا ٥ و٦']];
   $('#bgrid').innerHTML=fl.map(([f,fn])=>`<div class="floor"><span class="fn">${fn}</span><div class="fr">${APT.filter(a=>a.floor===f).map(a=>{const r=rs.find(x=>x.apt===a.n);if(!r)return'';
     const st=aptState(y,r),paid=sum(r.inst,i=>i.paid),late=sum(r.inst,i=>instState(y,i)==='bad'?i.amount-i.paid:0);
-    const boxes=r.inst.map((i,k)=>{const t=instState(y,i),bad=t==='bad';return`<span class="ib ${bad?'ib-bad':'ib-ok'}"><i>د${N(k+1)}</i><b class="num">${N(i.amount)}</b><small>${bad?'تأخير '+dTxt(lateDays(y,i)):i.paid>=i.amount?'✓ مدفوعة':'لم تحن'}</small></span>`}).join('');
+    const boxes=r.inst.map((i,k)=>{const t=instState(y,i),bad=t==='bad';const pd=i.paid>=i.amount;return`<span class="ib ${bad?'ib-bad':pd?'ib-ok':'ib-fut'}"><i>د${N(k+1)}</i><b class="num">${N(i.amount)}</b><small>${bad?'تأخير '+dTxt(lateDays(y,i)):pd?'✓ مدفوعة':t==='soon'?'قريبة':'لم تحن'}</small></span>`}).join('');
     return`<button class="unit u-${st}" data-apt="${a.n}" data-y="${y}"><span class="un">${N(a.n)}</span><span class="ut">${esc(a.tenant)}</span><span class="us">${st==='bad'?'متأخر '+dTxt(aptLateDays(y,r)):st==='soon'?'دفعة قريبة':'منتظم'}</span><span class="ibs" style="grid-template-columns:repeat(${Math.min(r.inst.length,2)},minmax(0,1fr))">${boxes}</span></button>`}).join('')}</div></div>`).join('')}
 function aptSheet(n,y){const a=APT.find(x=>x.n===n),r=D.years[y].rents.find(x=>x.apt===n),paid=sum(r.inst,i=>i.paid);
   $('#adT').textContent=`شقة ${N(n)} — ${a.tenant}`;

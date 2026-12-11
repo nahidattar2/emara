@@ -4,7 +4,7 @@
 window.DATA = {
   public: true, contacts: "https://docs.google.com/document/d/1_sUksl4Q8V2f70dyamSRVhJ9Fgcxxea5RKca6QyWkvw/edit",
   files: {"elevator-transfer-1.jpg": "https://drive.google.com/file/d/1OdZa65eFWLUlKBNsKaZBujeQYTsRKP1O/view", "elevator-voucher.jpg": "https://drive.google.com/file/d/1z2O4bogQfjL5mzzw1hVGHMJQT-T2zqIn/view", "elevator-contract-1.jpg": "https://drive.google.com/file/d/18unxToKM1nXGUuio3FF4iG-YOsYaQ-aL/view", "elevator-contract-2.jpg": "https://drive.google.com/file/d/18unxToKM1nXGUuio3FF4iG-YOsYaQ-aL/view", "roof-apt4-1.jpg": "https://drive.google.com/file/d/1ajM60JieaJuGWEDMxeD0tLCTyK_qVkbO/view", "father-2000-1.jpg": "https://drive.google.com/file/d/1LzA232bTlIEXhaM9qmQQU1mMI2ceF9QQ/view", "curtains-1.jpg": "https://drive.google.com/file/d/1N5dV-oKL2s7x2uvpI_k7XI8NB-4dDroj/view", "share-3700-1.jpg": "https://drive.google.com/file/d/13_XhpDpvhsHO78FDkiTxNDocwHOGrPxI/view", "elec-m5-1.jpg": "https://drive.google.com/file/d/1WMA54TOdi39ECsJZhOo-UVetawyH60JV/view", "elec-m5-2.jpg": "https://drive.google.com/file/d/1WMA54TOdi39ECsJZhOo-UVetawyH60JV/view", "elec-m5-3.jpg": "https://drive.google.com/file/d/1WMA54TOdi39ECsJZhOo-UVetawyH60JV/view", "bills-m1.jpg": "https://drive.google.com/file/d/1JX0rq-HBNF-A_lOgrtzLQx52wO4pV3om/view", "bills-m2.jpg": "https://drive.google.com/file/d/1Ni6aLMBGvzhiZFUNQBq5mhEU6pFkOJ-2/view", "bills-m3.jpg": "https://drive.google.com/file/d/1kZzx8FVsv54ouK-sgO0Inadmw7Qi1pXj/view", "bills-m4.jpg": "https://drive.google.com/file/d/1i9e3pseneLSU-Z4hs04LlTdspDdynlPY/view", "bills-m5.jpg": "https://drive.google.com/file/d/1WpyIxza8DJJhRHWLkTg81LWNe6Z4OZrt/view", "bills-m6.jpg": "https://drive.google.com/file/d/1deH0o-mvxLmGLpBfdDUttZO9Rlur2OEL/view", "barq-115.jpg": "https://drive.google.com/file/d/1uVuEXUqf4SnhKts-Jtt3pZLH-X8eHAZz/view", "stmt-1.jpg": "https://drive.google.com/file/d/1cNe4XuTMFf0XDOz9SlKuFVi_Qx-xFI5P/view", "stmt-2.jpg": "https://drive.google.com/file/d/10qd5XKDzsB1rJltzjlUaLbjQ5ML1Fj43/view", "stmt-3.jpg": "https://drive.google.com/file/d/1BQndjgM47K8M7IwPXqR10466TiBAkKau/view", "stmt-4.jpg": "https://drive.google.com/file/d/15YWNAJ7XVjRfMuQGHlUFA7jCE_Fkp6x2/view", "stmt-5.jpg": "https://drive.google.com/file/d/16VTJZI0B_OP57gH5MPKWvaO02XtjtcAM/view", "stmt-6.jpg": "https://drive.google.com/file/d/1t4RRtWJUMEr8m7D0wcN_lcZ90pshVbc6/view", "walid-ejar-1.jpg": "https://drive.google.com/file/d/1t8g_lH60MLGJqkikf-GBOhBWF1FnzHO6/view", "walid-500-1.jpg": "https://drive.google.com/file/d/1wSfuYoIy4K7SdxBK1L9woZbiJqFKBVe_/view", "walid-ejar-2.jpg": "https://drive.google.com/file/d/17AWZZeqPBOFUbzJder4gxKpeCItmzxSY/view", "walid-500-2.jpg": "https://drive.google.com/file/d/1afRaRKqwc8Tx3JpTxQMg8Z9OsVSNaZX4/view", "meters-sheet.jpg": "https://drive.google.com/file/d/1v5SBgRCWoDzsMDdMLnCFTZSshFskNUR7/view", "sec-accounts.jpg": "https://drive.google.com/file/d/14PSpG3ZTXltqg7tFRfLgmXRheLOkd8ff/view"},
-  updated: "2026-12-10",
+  updated: "2026-12-11",
   drive: {
     root: "https://drive.google.com/drive/folders/1MLgBAsTeFGkQlJkw48Fby7OhH4hVJNg7",
     1447: "https://drive.google.com/drive/folders/14D5iQ5tUoAE5Qoz0mG-UtDVJ5rLz0MRN",
@@ -81,16 +81,17 @@ window.DATA = {
       rents: [
         { apt: 1, annual: 18000, inst: [{ due: [4, 1], amount: 9000, paid: 0 }, { due: [10, 1], amount: 9000, paid: 0 }] },
         { apt: 2, annual: 19000, inst: [{ due: [1, 1], amount: 9500, paid: 0 }, { due: [7, 1], amount: 9500, paid: 0 }] },
-        { apt: 3, annual: 17000, inst: [{ due: [1, 30], amount: 8500, paid: 0 }, { due: [7, 30], amount: 8500, paid: 0 }] },
+        { apt: 3, annual: 17000, inst: [{ due: [1, 30], amount: 8500, paid: 8500, note: "حوالة فورية ٨٥٠٠ (٣ محرم) — مرجّح أنها من عبد الرحمن، بانتظار الإيصال" }, { due: [7, 30], amount: 8500, paid: 8200, note: "دُفعت مقدماً: ٧٧٠٠ حوالة (٢٠ صفر) + ٥٠٠ حوالة (٩ ربيع الأول) — باقي ٣٠٠" }] },
         { apt: 4, annual: 18000, inst: [{ due: [5, 1], amount: 9000, paid: 9000, note: "حوالة ١٧ جمادى الأولى ١٤٤٨هـ" }, { due: [11, 1], amount: 9000, paid: 0 }] },
         { apt: 5, annual: 18000, inst: [{ due: [1, 1], amount: 4500, paid: 4500, note: "٤٠٠٠ عبر منصة إيجار (١٩ محرم) + ٥٠٠ حوالة خارج المنصة (٣ صفر)", inv: ["walid-ejar-1.jpg", "walid-500-1.jpg"] }, { due: [4, 1], amount: 4500, paid: 4500, note: "٤٠٠٠ عبر منصة إيجار (١٤ ربيع الآخر) + ٥٠٠ حوالة خارج المنصة (٣ جمادى الأولى)", inv: ["walid-ejar-2.jpg", "walid-500-2.jpg"] }, { due: [7, 1], amount: 4500, paid: 0, note: "٤٠٠٠ عبر منصة إيجار + ٥٠٠ حوالة خارج المنصة" }, { due: [10, 1], amount: 4500, paid: 0, note: "٤٠٠٠ عبر منصة إيجار + ٥٠٠ حوالة خارج المنصة" }] },
-        { apt: 6, annual: 20000, inst: [{ due: [6, 10], amount: 10000, paid: 0 }, { due: [12, 10], amount: 10000, paid: 0 }] }
+        { apt: 6, annual: 20000, inst: [{ due: [6, 10], amount: 10000, paid: 9000, note: "٩٠٠٠ عبر منصة إيجار (١٠ محرم) ووصل ٨٨٧٥ (١٣ محرم) — باقي ١٠٠٠" }, { due: [12, 10], amount: 10000, paid: 0 }] }
       ],
       expenses: [
         { g: "A", amt: 2000, d: "2026-11-12", p: "عقد صيانة المصعد السنوي رقم ١٠٦٩ — مؤسسة بيت الخبرة (من ١٦ جمادى الأولى ١٤٤٨هـ إلى ٢٦ جمادى الأولى ١٤٤٩هـ)", cat: "المصعد والخدمات",
           inv: ["elevator-transfer-1.jpg"], pics: ["elevator-voucher.jpg"], docs: ["elevator-contract-1.jpg", "elevator-contract-2.jpg"] },
         { g: "A", amt: 1000, d: "2026-10-28", p: "إصلاح سقف شقة ٤ (الصومالي)", cat: "شقق الإيجار", inv: ["roof-apt4-1.jpg"] },
         { g: "A", amt: 250, d: "2026-07-05", p: "فرق ما وصل من منصة إيجار عن دفعة وليد ١ (دفع ٤٠٠٠ ووصل ٣٧٥٠)", cat: "رسوم منصة إيجار", inv: ["walid-ejar-1.jpg"] },
+        { g: "A", amt: 125, d: "2026-06-28", p: "فرق ما وصل من منصة إيجار عن دفعة إبراهيم نوري ١ (دفع ٩٠٠٠ ووصل ٨٨٧٥)", cat: "رسوم منصة إيجار" },
         { g: "A", amt: 125, d: "2026-09-27", p: "فرق ما وصل من منصة إيجار عن دفعة وليد ٢ (دفع ٤٠٠٠ ووصل ٣٨٧٥)", cat: "رسوم منصة إيجار", inv: ["walid-ejar-2.jpg"] },
         { g: "B", amt: 2000, d: "2026-07-26", p: "حول الوالد", cat: "الوالد", inv: ["father-2000-1.jpg"] },
         { g: "B", amt: 500, d: "2026-11-05", p: "ستائر الصالون", cat: "الدورين", inv: ["curtains-1.jpg"] }
@@ -116,8 +117,8 @@ window.DATA = {
     opening: 36774.67, asOf: "2026-11-15",
     imgs: ["stmt-1.jpg","stmt-2.jpg","stmt-3.jpg","stmt-4.jpg","stmt-5.jpg","stmt-6.jpg"],
     rows: [
-      { d: "2026-06-18", amt: 8500, t: "حوالات فورية واردة", q: true },
-      { d: "2026-06-28", amt: 8875, t: "حوالة واردة داخل الراجحي", q: true },
+      { d: "2026-06-18", amt: 8500, t: "إيجار شقة ٣ — عبد الرحمن موسى: الدفعة ١ (مرجّح)", ok: "مُدرج في الإيجارات" },
+      { d: "2026-06-28", amt: 8875, t: "إيجار شقة ٦ — إبراهيم نوري: الدفعة ١ عبر منصة إيجار (دفع ٩٠٠٠ ووصل ٨٨٧٥)", ok: "مُدرج في الإيجارات" },
       { d: "2026-07-05", amt: 3750, t: "إيجار شقة ٥ — وليد: الدفعة ١ عبر منصة إيجار (دفع ٤٠٠٠ ووصل ٣٧٥٠)", ok: "مُدرج في الإيجارات" },
       { d: "2026-07-08", amt: -14080, t: "حوالة فورية صادرة", q: true },
       { d: "2026-07-08", amt: -10640, t: "حوالة فورية صادرة", q: true },
@@ -127,10 +128,10 @@ window.DATA = {
       { d: "2026-07-15", amt: -2313.14, t: "فواتير شهر محرم (الملحق، الصوالين، المصعد، المياه)", ok: "مُدرجة في الكهرباء والمياه" },
       { d: "2026-07-17", amt: 500, t: "إيجار شقة ٥ — وليد: ٥٠٠ خارج المنصة للدفعة ١", ok: "مُدرج في الإيجارات" },
       { d: "2026-07-26", amt: -2000, t: "حول الوالد", ok: "مُدرج في المنصرفات" },
-      { d: "2026-08-03", amt: 7700, t: "عملية تحويل داخلية واردة", q: true },
+      { d: "2026-08-03", amt: 7700, t: "إيجار شقة ٣ — عبد الرحمن موسى: الدفعة ٢ (جزء)", ok: "مُدرج في الإيجارات" },
       { d: "2026-08-09", amt: -1631.17, t: "فواتير شهر صفر", ok: "مُدرجة في الكهرباء والمياه" },
       { d: "2026-08-21", amt: -115, t: "تحويل برق إلى هنوف", q: true },
-      { d: "2026-08-22", amt: 500, t: "عملية تحويل داخلية واردة", q: true },
+      { d: "2026-08-22", amt: 500, t: "إيجار شقة ٣ — عبد الرحمن موسى: الدفعة ٢ (جزء)", ok: "مُدرج في الإيجارات" },
       { d: "2026-09-17", amt: -991.05, t: "فواتير شهر ربيع الأول", ok: "مُدرجة في الكهرباء والمياه" },
       { d: "2026-09-24", amt: -3701.15, t: "نصيب البنات ١٤٤٧ لصيانة الدورين (مع الرسوم)", q: true },
       { d: "2026-09-27", amt: 3875, t: "إيجار شقة ٥ — وليد: الدفعة ٢ عبر منصة إيجار (دفع ٤٠٠٠ ووصل ٣٨٧٥)", ok: "مُدرج في الإيجارات" },
