@@ -435,7 +435,7 @@ $('#expTabs').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* ---------- routing & years ---------- */
 const VIEWS=['home','rent','receipts','expenses','bills','account','meters','shares','tenants'];
-$('#yrs').innerHTML=YEARS.map(y=>`<button data-y="${y}">${N(y).replace(/٬/g,'')}</button>`).join('')+'<button data-y="all">الكل</button>';
+$('#yrs').innerHTML=YEARS.map(y=>`<button data-y="${y}">${N(y).replace(/٬/g,'')}</button>`).join('');
 $('#yrs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Y=b.dataset.y==='all'?'all':+b.dataset.y;renderAll()});
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';VIEWS.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));if(v==='bills')drawBills();window.scrollTo(0,0)}
 function renderAll(){$('#yrs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y)===String(Y)));building();home();rent();receipts();expenses();bills();account();meters();shares();tenants()}
