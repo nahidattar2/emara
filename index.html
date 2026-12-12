@@ -177,6 +177,16 @@ button{-webkit-tap-highlight-color:transparent}
 .cpm{-webkit-appearance:none;appearance:none;border:0;border-radius:999px;min-height:44px;width:100%;background:#0f4c5c;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
 .cpm.ok{background:var(--ok)}
 </style>
+<style>
+.split3{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:14px 16px;margin:12px 0}
+.s3h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.s3h span{font-size:14px;color:var(--mut)}
+.s3bar{display:flex;gap:2px;height:16px;border-radius:99px;overflow:hidden;background:var(--panel);margin:10px 0}.s3bar i{display:block;height:100%}
+.s3g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.s3g div{background:var(--panel);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;gap:2px}
+.s3g span{font-size:13px;color:var(--mut);font-weight:700}.s3g span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px}
+.s3g b{font-size:20px;font-weight:800}.s3g small{font-size:12px;color:var(--mut)}
+@media(max-width:380px){.s3g b{font-size:17px}}
+</style>
 </head>
 <body>
 
@@ -221,7 +231,7 @@ nav a[aria-current=page]{background:#fff;color:#0f4c5c}
       <div class="legend" style="justify-content:center"><span><i style="background:var(--ok)"></i>دفعة مدفوعة</span><span><i style="background:light-dark(#9aa5ab,#4a575d)"></i>لم يحن موعدها</span><span><i style="background:var(--bad)"></i>دفعة متأخرة</span><span>· اضغطي على الشقة للتفاصيل</span></div></div>
     <div>
       <h2 id="homeTitle"></h2>
-      <div class="kpis" id="kpis"></div>
+      <div class="split3" id="sp3h"></div><div class="kpis" id="kpis"></div>
       <div class="alerts" id="alerts"></div>
     </div>
   </div>
@@ -235,7 +245,7 @@ nav a[aria-current=page]{background:#fff;color:#0f4c5c}
 .bar{height:12px;background:var(--panel);border-radius:99px;overflow:hidden;margin:10px 0 4px;display:flex;gap:2px}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
 .inst{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;font-size:14px}.inst li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--line)}
 </style>
-<section class="view band" id="v-rent"><h2 id="rentTitle"></h2><p class="note" id="rentNote"></p><div class="cards" id="rentCards"></div></section>
+<section class="view band" id="v-rent"><h2 id="rentTitle"></h2><p class="note" id="rentNote"></p><div class="split3" id="sp3r"></div><div class="cards" id="rentCards"></div></section>
 
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-weight:700}.tabs button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
@@ -352,7 +362,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.phb');if(!b)ret
   const done=()=>{const t=b.textContent;b.textContent='✓ تم النسخ';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1800)};
   const fb=()=>{try{const ta=document.createElement('textarea');ta.value=p;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99);const ok=document.execCommand('copy');ta.remove();ok?done():b.textContent=p}catch(err){b.textContent=p}};
   try{navigator.clipboard.writeText(p).then(done,fb)}catch(err){fb()}});
-function home(){const c=calcSel(),pct=c.due?c.rent/c.due*100:0;
+function split3(){let pd=0,lt=0,nd=0,tot=0;yList().forEach(y=>D.years[y].rents.forEach(r=>{tot+=r.annual;r.inst.forEach(i=>{const rem=Math.max(0,i.amount-i.paid);pd+=Math.min(i.paid,i.amount);if(rem){instState(y,i)==='bad'?lt+=rem:nd+=rem}})}));
+  const pc=v=>tot?v/tot*100:0;
+  return`<div class="s3h"><b>إيجارات ${yLabel()}</b><span class="num">الإجمالي ${N(tot)} ر.س</span></div>
+  <div class="s3bar" role="img" aria-label="المدفوع ${N(pd)} والمتأخر ${N(lt)} وما لم يحن ${N(nd)}"><i style="width:${pc(pd)}%;background:var(--ok)"></i><i style="width:${pc(lt)}%;background:var(--bad)"></i><i style="width:${pc(nd)}%;background:light-dark(#9aa5ab,#4a575d)"></i></div>
+  <div class="s3g"><div><span><i style="background:var(--ok)"></i>المدفوع</span><b class="num" style="color:var(--ok)">${N(pd)}</b><small>${N(pc(pd))}٪</small></div><div><span><i style="background:var(--bad)"></i>المتأخرات</span><b class="num" style="color:var(--bad)">${N(lt)}</b><small>${N(pc(lt))}٪</small></div><div><span><i style="background:light-dark(#9aa5ab,#4a575d)"></i>لم يحن وقته</span><b class="num">${N(nd)}</b><small>${N(pc(nd))}٪</small></div></div>`}
+function home(){try{$('#sp3h').innerHTML=split3()}catch(e){}const c=calcSel(),pct=c.due?c.rent/c.due*100:0;
   $('#homeTitle').textContent=`${yLabel()}: حُصّل ${N(pct)}٪ من الإيجارات`;
   $('#kpis').innerHTML=`<div class="kpi big"><span>المحصَّل من الإيجارات</span><b>${R(c.rent)}</b><span>من أصل ${N(c.due)} ر.س</span><div class="meter"><i style="width:${Math.min(100,pct)}%"></i></div></div>
   <div class="kpi"><span>متأخرات مستحقة</span><b style="color:var(--bad)">${R(c.late)}</b></div>
@@ -369,7 +384,7 @@ const yr=y=>String(y).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
 const dueTxt=i=>`${N(i.due[1])} ${MON[i.due[0]-1]}`;
 function stTag(y,i){const s=instState(y,i);return`<span class="tag ${s==='ok'?'t-ok':s==='bad'?'t-bad':s==='soon'?'t-warn':'t-mut'}">${s==='ok'?'مدفوعة':s==='bad'?(y<TH.y?'لم تُدفع':'متأخرة '+dTxt(lateDays(y,i))):s==='soon'?(i.due[0]===TH.m&&i.due[1]===TH.d?'تستحق اليوم':'قريبة'):'لاحقاً'}</span>`}
 const tbl=(head,rows)=>`<div class="scroll"><table class="tbl"><thead><tr>${head.map(h=>`<th${h[1]?' class="r"':''}>${h[0]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
-function rent(){$('#rentTitle').textContent=`الإيجارات — ${yLabel()}`;
+function rent(){try{$('#sp3r').innerHTML=split3()}catch(e){}$('#rentTitle').textContent=`الإيجارات — ${yLabel()}`;
   $('#rentNote').textContent=`اليوم: ${hfmt(today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0'))} · اضغطي رقم الشقة لعرض تفاصيلها.`;
   let sumRows='',instRows='';
   yList().forEach(y=>D.years[y].rents.forEach(r=>{const a=APT.find(x=>x.n===r.apt),paid=sum(r.inst,i=>i.paid),st=aptState(y,r),late=sum(r.inst,i=>instState(y,i)==='bad'?i.amount-i.paid:0);
